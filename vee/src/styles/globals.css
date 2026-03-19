@@ -1,0 +1,161 @@
+/* ═══════════════════════════════════════════
+   VEE Design System — Swift Track Inspired
+   Clean, minimal, professional, light
+   ═══════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* ── Core Colors ── */
+  --blue: #2563EB;
+  --blue-light: #EFF6FF;
+  --blue-mid: #BFDBFE;
+  --blue-dark: #1D4ED8;
+  --blue-hover: #3B82F6;
+
+  /* ── Semantic Colors ── */
+  --success: #16A34A;
+  --success-light: #F0FDF4;
+  --warning: #D97706;
+  --warning-light: #FFFBEB;
+  --danger: #DC2626;
+  --danger-light: #FEF2F2;
+  --info: #0EA5E9;
+  --info-light: #F0F9FF;
+
+  /* ── Light Mode ── */
+  --bg: #F5F7FA;
+  --bg-alt: #ECEEF2;
+  --surface: #FFFFFF;
+  --surface-hover: #F8FAFC;
+  --surface-raised: #FFFFFF;
+  --border: #E8ECF0;
+  --border-strong: #D1D9E0;
+
+  --text-primary: #0D1117;
+  --text-secondary: #4A5568;
+  --text-tertiary: #8896A4;
+  --text-placeholder: #A8B5C0;
+  --text-on-blue: #FFFFFF;
+
+  /* ── Sidebar ── */
+  --sidebar-bg: #FFFFFF;
+  --sidebar-border: #E8ECF0;
+  --sidebar-item-active-bg: #EFF6FF;
+  --sidebar-item-active-text: #2563EB;
+  --sidebar-item-text: #4A5568;
+  --sidebar-item-icon: #8896A4;
+  --sidebar-label: #A8B5C0;
+
+  /* ── Shadows ── */
+  --shadow-xs: 0 1px 2px rgba(13,17,23,0.04);
+  --shadow-sm: 0 1px 4px rgba(13,17,23,0.06), 0 1px 2px rgba(13,17,23,0.04);
+  --shadow-md: 0 4px 16px rgba(13,17,23,0.08), 0 1px 4px rgba(13,17,23,0.04);
+  --shadow-lg: 0 8px 32px rgba(13,17,23,0.12), 0 2px 8px rgba(13,17,23,0.06);
+
+  /* ── Spacing ── */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-full: 9999px;
+
+  /* ── Typography ── */
+  --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', monospace;
+
+  /* ── Transitions ── */
+  --transition: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #0D1117;
+  --bg-alt: #161B22;
+  --surface: #161B22;
+  --surface-hover: #1C2333;
+  --surface-raised: #1C2333;
+  --border: #21262D;
+  --border-strong: #30363D;
+
+  --text-primary: #E6EDF3;
+  --text-secondary: #8B949E;
+  --text-tertiary: #6E7681;
+  --text-placeholder: #484F58;
+
+  --sidebar-bg: #161B22;
+  --sidebar-border: #21262D;
+  --sidebar-item-active-bg: rgba(37, 99, 235, 0.15);
+  --sidebar-item-active-text: #3B82F6;
+  --sidebar-item-text: #8B949E;
+  --sidebar-item-icon: #6E7681;
+  --sidebar-label: #484F58;
+
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.6);
+
+  --blue-light: rgba(37, 99, 235, 0.1);
+  --success-light: rgba(22, 163, 74, 0.1);
+  --warning-light: rgba(217, 119, 6, 0.1);
+  --danger-light: rgba(220, 38, 38, 0.1);
+  --info-light: rgba(14, 165, 233, 0.1);
+}
+
+html { font-size: 15px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+
+/* ── Focus ── */
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ── Selection ── */
+::selection { background: var(--blue-mid); color: var(--blue-dark); }
+
+/* ── Utils ── */
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+/* ── Page fade-in ── */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.page-enter { animation: fadeIn 0.2s ease; }
+
+/* ── Skeleton loading ── */
+@keyframes shimmer { to { background-position: -200% 0; } }
+.skeleton {
+  background: linear-gradient(90deg, var(--border) 25%, var(--surface-hover) 50%, var(--border) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Bounce dots ── */
+@keyframes bounce-dot { 0%,80%,100%{transform:translateY(0)} 40%{transform:translateY(-5px)} }
+
+/* ── Chart tooltip custom ── */
+.recharts-tooltip-wrapper .custom-tooltip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 10px 14px;
+  font-family: var(--font);
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  html { font-size: 14px; }
+}
